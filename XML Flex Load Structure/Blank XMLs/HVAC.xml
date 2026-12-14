@@ -2,7 +2,7 @@
     <DeviceName> </DeviceName>
     <Version>2</Version>
 
-    <OHCREInputs>
+    <OCHREInputs>
 
     </OCHREInputs>
 
@@ -16,6 +16,7 @@
         <CoolCap> </CoolCap>
         <MinMod> </MinMod>
         <MaxIndoorTemp> </MaxIndoorTemp>
+        <MinIndoorTemp> </MinIndoorTemp>
         <RespTime> </RespTime>
         <CntrlInt> </CntrlInt>
         <BuildCap> </BuildCap>
