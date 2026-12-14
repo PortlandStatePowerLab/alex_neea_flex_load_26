@@ -1,48 +1,32 @@
-# NEEA Flex Load Calculator
+# NEEA Flexible Load Research
 
-Excel and Python based calculators to find the ability of a flex load to contribute to different grid services. Currently includes a Python version of the FLS for Energy Service, an XML template for flex loads for the Regulation calculator, and the VBA code for importing XML flex load files to Excel for the Regulation calculator (7/5/26).
+This repository contains research code and inputs from the Portland State University Power Engineering Lab’s flexible load project, funded by the Northwest Energy Efficiency Alliance (NEEA). The main deliverable is an Excel and Python calculator that uses [OCHRE](https://github.com/NREL/OCHRE) to estimate how much frequency regulation residential loads can provide and how closely they track a grid signal.
 
-## Contributors
-Thomas: [Thomas' Repository](https://github.com/PortlandStatePowerLab/thomas_neea_flex_load_26)
+## Run the Frequency Regulation Calculator
 
-Othman: [Othman's Repository](https://github.com/PortlandStatePowerLab/othman_neea_flex_load_calculator_26)
+1. Clone or download the [Flex Load Regulation Calculator repository](https://github.com/PortlandStatePowerLab/flex_load_regulation_calculator). This research repository records a specific calculator revision under `Final Regulation Code/flex_load_regulation_calculator`. Get the workbook and its simulation inputs from the dedicated calculator repository.
+2. On Windows, install Python **3.12.10** and open `NEEA_Flex_Load_Regulation_Calculator.xlsm` in desktop Excel with VBA macros enabled. Keep the workbook, Python code, and input folders together. The first run needs internet access to install dependencies and write access to the calculator folder.
+3. On the **Calculator** sheet, select one load type, import a matching example XML or enter the device inputs, and set the run window and regulation direction. Click **Run OCHRE**, choose the signal source, and select a results folder.
 
-## Short Description
+The calculator supports heat pump and electric resistance water heaters, HVAC, EV chargers, clothes dryers, and home batteries. It can test up to three sine-wave periods in one run or replay recorded Area Control Error (ACE) from a CSV or Excel file. Results include directional capacity in kW per device, tracking plots, and a performance score based on delay, correlation, and precision. INC and DEC use the generation-side convention. INC reduces net consumption and DEC increases it. Dryers and EV chargers support INC only in the workbook.
 
-Currently contains (7/5/26):
-* Python version of FLS from the Energy Service calculator
-* VBA code for importing XML flex load files to the Excel Regulation calculator
-* XML template for flex loads (for the Excel Regulation calculator) with imaginary values
+See the [calculator README](https://github.com/PortlandStatePowerLab/flex_load_regulation_calculator#readme) for setup, signal formats, scoring, troubleshooting, and regression tests. The [regulation user guide](https://github.com/PortlandStatePowerLab/flex_load_regulation_calculator/blob/0b604eb4f77e13328569fc93a5a53bb438808e87/Technical_Flex_Load_Calculator_User_Guide_Regulation.pdf) covers the workbook workflow in more detail.
 
-## Tech Stack
+## Research files
 
-* **Language:** Python, VBA, XML
+| Path | Contents |
+| --- | --- |
+| [ACE](ACE/) | ACE frequency analysis script and CAISO historical data notes |
+| [Inverter](Inverter/) | Experimental four-quadrant inverter model for OCHRE and a dwelling test script, copied from [Midrar's inverter repository](https://github.com/PortlandStatePowerLab/midrar_ochre_generic_inverter_model_2026) |
+| [General Testing Code](General%20Testing%20Code/) | Exploratory signal analysis and OCHRE simulation scripts |
+| [Metadata](Metadata/) and [Weather](Weather/) | Oregon building metadata and Portland International Airport weather data |
+| [XML Flex Load Structure](XML%20Flex%20Load%20Structure/) | Blank and example device XML files and a Python XML generator |
 
-## Repository Contents
+For calculator development, start with `Code/main.py` for Excel inputs and outputs, `Code/F1_Main.py` for the simulation workflow, `Code/B2_Regulation.py` for dispatch, and `Code/C4_Performance_Score.py` for scoring. These files are in the dedicated calculator repository.
 
-* **Energy Service Calculator (Python)** - A Python version of the Energy Service calculator's FLS. Currently (7/5/26) the XML import functionality doesn't exist.
-* **Regulation Calculator (Excel)** - VBA code allowing for XML files of different flex loads to be imported to the Excel Regulation calculator.
-* **XML Flex Load Structure (Regulation)** - A test XML file demonstrating the expected structure of the flex load XML files that can be imported to the Excel Regulation calculator, with imaginary values.
+## Contributors and related repositories
 
-## Getting Started
-
-Follow these steps to set up the project locally.
-
-### Prerequisites
-
-List any software, tools, or global packages needed:
-* Python (I used 3.11.9)
-* Python's dataclasses
-* Excel, with Developer tools enabled ([How to show the Developer tab](https://support.microsoft.com/en-us/office/add-ins/show-the-developer-tab))
-
-### Installation
-
-1. **Clone the repository:**
-   ```bash
-   git clone
-   ```
-
-### If I want to work on this project, where should I start from?
-* **Energy Service** - Run energyserviceFLS.py
-* **Regulation Calculator** - Used as reference/storage, all functionality should be inherent in Excel file.
-* **XML Flex Load Structure** - Duplicate XML file structure, replacing current imaginary values with actual values for flex load under study. Eventually there will be a library of different flex loads in XML.
+- Alex Wardwell — [Flex Load Regulation Calculator](https://github.com/PortlandStatePowerLab/flex_load_regulation_calculator)
+- Othman Murad — [Flex Load Reserve Calculator](https://github.com/PortlandStatePowerLab/flex_load_reserve_calculator) and [research repository](https://github.com/PortlandStatePowerLab/othman_neea_flex_load_calculator_26)
+- Thomas Metzler — [research repository](https://github.com/PortlandStatePowerLab/thomas_neea_flex_load_26)
+- Midrar Adham — [inverter research repository](https://github.com/PortlandStatePowerLab/midrar_ochre_generic_inverter_model_2026)
